@@ -1,8 +1,11 @@
+import { useContext } from "react";
+import { ShoppingCartContext } from "../../context";
 
 
 function Cart(){
+    const {cartItems} = useContext(ShoppingCartContext);
     return <>
-    <h1>Card List Page</h1>
+
     </>
 }
 export default Cart;
