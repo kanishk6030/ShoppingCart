@@ -5,7 +5,10 @@ import { ShoppingCartContext } from "../../context";
 function ProductDetails(){
 
     const {id} = useParams();
-    const {productDetails, setProductDetails,setLoading,loading,handleAddToCart} = useContext(ShoppingCartContext);
+    const {productDetails, setProductDetails,setLoading,loading,handleAddToCart,cartItems} = useContext(ShoppingCartContext);
+
+    console.log(cartItems);
+    console.log(productDetails)
 
     const navigate = useNavigate();
 
@@ -64,8 +67,10 @@ function ProductDetails(){
               <p className="text-xl font-bold">${productDetails?.price}</p>
             </div>
             <button 
+            disabled={(cartItems.findIndex((item) =>
+                item.id === productDetails.id)) !== -1}
             onClick={()=>{handleAddToCart(productDetails)}}
-            className="disabled:opacity-65 mt-5 min-w-[200px] px-4 py-3 border border-[#333] bg-transparent text-sm font-semibold rounded cursor-pointer">Add To Cart</button>
+            className="disabled:opacity-65 mt-5 min-w-[200px] px-4 py-3 border border-[#333] text-sm font-semibold rounded cursor-pointer bg-black text-white">Add To Cart</button>
             </div>
         </div>
     </div>

@@ -42,7 +42,13 @@ function ShoppingCartProvider({children}){
                 totalPrice: getCartItem?.price,
             })
         }else{
-
+            cpyExistingCartItem[findIndexofCurrentItem] = {
+                ...cpyExistingCartItem[findIndexofCurrentItem],
+                quantity: cpyExistingCartItem[findIndexofCurrentItem].quantity + 1,
+                totalPrice: (cpyExistingCartItem[findIndexofCurrentItem].quantity + 1) * cpyExistingCartItem[findIndexofCurrentItem].price,
+            }
+            localStorage.setItem('cartItems',JSON.stringify(cpyExistingCartItem))
+            setCartItems(cpyExistingCartItem)
         }
         // console.log(cpyExistingCartItem)
         setCartItems(cpyExistingCartItem);
@@ -50,8 +56,28 @@ function ShoppingCartProvider({children}){
         navigate('/cart')
     }
 
+    function handleRemoveFromCart(getProductDetails, isFullyRemoved){
+        const cpyExistingCartItem = [...cartItems];
+        const findIndexofCurrentItem = cpyExistingCartItem.findIndex((cartItem)=> cartItem.id === getProductDetails.id);
+        console.log(findIndexofCurrentItem)
+        if(isFullyRemoved){
+            cpyExistingCartItem.splice(findIndexofCurrentItem,1);
+        }else{
+            console.log(isFullyRemoved)
+           cpyExistingCartItem[findIndexofCurrentItem] = {
+                ...cpyExistingCartItem[findIndexofCurrentItem],
+                quantity: cpyExistingCartItem[findIndexofCurrentItem].quantity - 1,
+                totalPrice: (cpyExistingCartItem[findIndexofCurrentItem].quantity - 1) * cpyExistingCartItem[findIndexofCurrentItem].price,
+            }
+        }
+
+        localStorage.setItem('cartItems',JSON.stringify(cpyExistingCartItem));
+        setCartItems(cpyExistingCartItem);
+    }
+
     useEffect(()=>{
         fetchingProducts();
+        setCartItems(JSON.parse(localStorage.getItem('cartItems')|| []));
     },[])
 
     console.log(cartItems);
@@ -65,7 +91,8 @@ function ShoppingCartProvider({children}){
             productDetails,
             setProductDetails,cartItems,
             setCartItems,
-            handleAddToCart
+            handleAddToCart,
+            handleRemoveFromCart
         }}
         >{children}</ShoppingCartContext.Provider>
     )

@@ -1,8 +1,12 @@
+import { useContext } from "react";
 import { useNavigate } from "react-router-dom";
+import { ShoppingCartContext } from "../../context";
 
 function ProductTile({singleProduct}){
 
     const navigate = useNavigate();
+    
+    const {cartItems,handleAddToCart} = useContext(ShoppingCartContext);
     
     function handleNavigateToProductDetailsPage(getCurrentProductId){
         navigate(`/product-details/${getCurrentProductId}`)
@@ -33,6 +37,13 @@ function ProductTile({singleProduct}){
         onClick={()=>{handleNavigateToProductDetailsPage(singleProduct.id)}} 
         className="px-5 mt-5 w-full py-2 rounded-none bg-black text-white font-bold text-large">
             View Details
+        </button>
+        <button
+        disabled={(cartItems.findIndex((item) =>
+                item.id === singleProduct.id)) !== -1}
+        onClick={()=>{handleAddToCart(singleProduct)}} 
+        className="disabled:opacity-65 px-5 mt-5 w-full py-2 rounded-none bg-black text-white font-bold text-large">
+            Add To Cart
         </button>
     </div>
 
